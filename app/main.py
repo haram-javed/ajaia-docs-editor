@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 import bleach
 
 ROOT = Path(__file__).resolve().parent
-DB_PATH = os.getenv("DB_PATH", str(ROOT.parent / "ajaia_docs.db"))
+DB_PATH = os.getenv("DB_PATH", "/tmp/ajaia_docs.db")
 ALLOWED_TAGS = set(bleach.sanitizer.ALLOWED_TAGS) | {
     "p", "br", "h1", "h2", "h3", "div", "span", "ul", "ol", "li",
     "strong", "b", "em", "i", "u", "blockquote"
