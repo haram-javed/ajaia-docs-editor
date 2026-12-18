@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ajaia Docs</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brandmark">A</div><div><b>ajaia</b><small>WORKSPACE</small></div></div>
+    <button class="new-btn" id="newDoc">＋ New document</button>
+    <div class="navlabel">WORKSPACE</div>
+    <button class="nav active" id="allDocs">▤ &nbsp; All documents</button>
+    <div class="navlabel">YOUR ACCOUNT</div>
+    <label class="user-label" for="userSelect">Signed in as</label>
+    <select id="userSelect" aria-label="Demo user"></select>
+    <div class="sidebar-note">Demo workspace<br><span>Switch users to test sharing.</span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">YOUR WORKSPACE</span><h1>Documents</h1></div><div class="top-actions"><label class="upload-btn">↑ Import .txt / .md<input type="file" id="fileInput" accept=".txt,.md"></label><button class="primary" id="newDocTop">＋ Create document</button></div></header>
+    <section class="content">
+      <div class="list-head"><div><h2>All documents</h2><p>Everything you own or have access to.</p></div><span id="docCount" class="count">0 documents</span></div>
+      <div id="docList" class="doc-grid"></div>
+      <div id="empty" class="empty" hidden><div class="empty-icon">▤</div><h3>Your workspace is clear</h3><p>Create your first document or import a text file to get started.</p><button class="primary" id="emptyCreate">Create your first document</button></div>
+    </section>
+  </main>
+</div>
+<div class="modal-backdrop" id="editorModal" hidden>
+ <section class="editor-modal">
+  <header class="editor-head"><button class="back" id="closeEditor">← Back</button><div class="save-state" id="saveState">All changes saved</div><button class="primary" id="saveDoc">Save</button></header>
+  <div class="editor-title-row"><input id="docTitle" maxlength="120" placeholder="Untitled document"><button class="share-btn" id="shareOpen">↗ Share</button></div>
+  <div class="toolbar" role="toolbar" aria-label="Text formatting">
+   <button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button><button data-cmd="underline"><u>U</u></button><span></span>
+   <select id="blockFormat" aria-label="Heading style"><option value="p">Normal text</option><option value="h1">Heading 1</option><option value="h2">Heading 2</option><option value="h3">Heading 3</option></select><span></span>
+   <button data-cmd="insertUnorderedList">• List</button><button data-cmd="insertOrderedList">1. List</button>
+  </div>
+  <article id="editor" contenteditable="true" spellcheck="true" aria-label="Document content"><p>Start writing your document...</p></article>
+  <div class="editor-foot"><span id="accessLabel">Private document</span><span>Saved to your workspace</span></div>
+ </section>
+</div>
+<div class="modal-backdrop" id="shareModal" hidden><section class="share-card"><button class="x" id="shareClose">×</button><h2>Share document</h2><p>Invite a demo workspace user to collaborate.</p><label>Email address</label><input id="shareEmail" type="email" placeholder="alex@example.com"><label>Permission</label><select id="sharePermission"><option value="editor">Editor — can edit</option><option value="viewer">Viewer — read only</option></select><button class="primary full" id="shareSubmit">Send invitation</button><div id="shareMessage" class="message"></div><small>Demo users: alex@example.com · sam@example.com</small></section></div>
+<div id="toast" class="toast" role="status"></div>
+<script src="/static/app.js"></script></body></html>
